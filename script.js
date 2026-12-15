@@ -44,3 +44,58 @@ form.addEventListener('submit', event => {
 form.addEventListener('reset', () => {
     document.querySelector('#form-status').textContent = 'This form opens your email app; it does not send automatically.';
 });
+
+// ===== MOBILE NAVIGATION =====
+
+const mobileNav = document.querySelector("nav");
+const mobileLinks = document.querySelector(".navlinks");
+
+const menuToggle = document.createElement("button");
+
+menuToggle.id = "menu-toggle";
+menuToggle.type = "button";
+menuToggle.textContent = "☰";
+
+mobileLinks.id = "mobile-navigation";
+
+menuToggle.setAttribute("aria-label", "Open menu");
+menuToggle.setAttribute("aria-expanded", "false");
+menuToggle.setAttribute("aria-controls", "mobile-navigation");
+
+mobileNav.appendChild(menuToggle);
+mobileNav.classList.add("mobile-ready");
+
+function closeMobileMenu() {
+    mobileLinks.classList.remove("active");
+    menuToggle.textContent = "☰";
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open menu");
+}
+
+menuToggle.addEventListener("click", () => {
+    const isOpen = mobileLinks.classList.toggle("active");
+
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close menu" : "Open menu"
+    );
+});
+
+mobileLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", closeMobileMenu);
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeMobileMenu();
+    }
+});
+
+window.addEventListener("resize", () => {
+    if (window.innerWidth > 900) {
+        closeMobileMenu();
+    }
+});
